@@ -11,6 +11,25 @@
   </head>
 
   <body>
+    <% if user_signed_in? %>
+      <nav>
+        <span><%= current_user.email %></span>
+        <%= button_to "ログアウト", destroy_user_session_path, method: :delete , data: { turbo: false }%>
+      </nav>
+    <% elsif current_page?(new_user_registration_path) %>
+      <nav>
+        <%= link_to "ログイン", new_user_session_path %>
+      </nav>
+    <% elsif current_page?(new_user_session_path) %>
+      <nav>
+        <%= link_to "新規作成", new_todo_path, data: { turbo: false } %>
+      </nav>
+    <% end %>
+
+    <% flash.each do |type, message| %>
+      <div class="flash flash-<%= type %>" role="status"><%= message %></div>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

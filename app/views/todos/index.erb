@@ -1,0 +1,12 @@
+<% @todos.each do |todo| %>
+  <div class="todo">
+    <h2><%= todo.todo %></h2>
+    <p>締め切り: <%= todo.due_date.strftime("%Y-%m-%d") if todo.due_date %></p>
+  </div>
+<% end %>
+
+<% if @todos.empty? %>
+  <p>タスクがありません。追加しましょう！</p>
+<% end %>
+
+<button><a href="<%= new_todo_path %>">新しいタスクを追加</a></button>
